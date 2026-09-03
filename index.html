@@ -132,23 +132,6 @@
       border-color: #f7f5f2;
       background: rgba(247, 245, 242, 0.06);
     }
-    .btn-outline {
-      display: inline-block;
-      background: transparent;
-      color: var(--off-white);
-      padding: 17px 40px;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: all 0.25s ease;
-      border: 1px solid rgba(247, 245, 242, 0.35);
-    }
-    .btn-outline:hover {
-      border-color: var(--off-white);
-      background: rgba(247, 245, 242, 0.05);
-    }
     .hero-audio {
       margin-top: 30px;
       font-size: 11px;
@@ -217,14 +200,6 @@
         contain-intrinsic-size: auto 1200px;
       }
     }
-    hr.rule {
-      border: none;
-      border-top: 1px solid var(--rule);
-      margin: 56px 0;
-    }
-    .bg-black hr.rule {
-      border-color: rgba(247, 245, 242, 0.1);
-    }
     .label {
       display: block;
       font-size: 11px;
@@ -285,7 +260,6 @@
     .mirror-item {
       background: var(--off-white);
       padding: 30px 34px;
-      border-left: 3px solid transparent;
     }
     .mirror-item strong {
       display: block;
@@ -382,6 +356,7 @@
     .compare-header.theirs {
       background: var(--light-gray);
       color: var(--muted);
+      text-decoration: line-through;
     }
     .compare-cell {
       padding: 17px 26px;
@@ -400,7 +375,6 @@
     .compare-cell.theirs {
       background: var(--light-gray);
       color: var(--muted);
-      text-decoration: line-through;
     }
     /* ---------- Pull-quotes break ---------- */
     .quotes-break {
@@ -535,7 +509,7 @@
       font-size: 13px;
       color: rgba(247, 245, 242, 0.45);
     }
-    /* ---------- Buy box (three tiers) ---------- */
+    /* ---------- Buy box (single bundle) ---------- */
     .buy-box {
       background: var(--black);
       padding: 64px 32px;
@@ -571,9 +545,9 @@
     }
     .buy-grid {
       display: grid;
-      grid-template-columns: 1fr 1.12fr 1fr;
+      grid-template-columns: 1fr;
       gap: 16px;
-      max-width: 880px;
+      max-width: 420px;
       margin: 0 auto 30px;
       align-items: stretch;
     }
@@ -604,9 +578,6 @@
       font-size: 14px;
       color: rgba(247, 245, 242, 0.35);
       margin-top: 8px;
-    }
-    .tier-anchor s {
-      color: rgba(247, 245, 242, 0.35);
     }
     .tier-desc {
       font-size: 14px;
@@ -756,13 +727,6 @@
       font-size: clamp(16px, 2vw, 18px);
       line-height: 1.7;
     }
-    .ah-credit {
-      max-width: 560px;
-      margin: 28px auto 0;
-      color: rgba(247, 245, 242, 0.5);
-      font-size: 15px;
-      line-height: 1.6;
-    }
     .fbt {
       max-width: 540px;
       margin: 44px auto 24px;
@@ -877,7 +841,7 @@
       max-width: 520px;
       margin: 0 auto 48px;
     }
-    /* ---------- Dare opt-in ---------- */
+    /* ---------- Free chapter opt-in ---------- */
     .dare-items {
       display: grid;
       gap: 16px;
@@ -908,14 +872,6 @@
       color: var(--orange-light);
       margin-bottom: 14px;
       display: block;
-    }
-    .dare-item-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(22px, 2.6vw, 28px);
-      font-weight: 700;
-      color: var(--off-white);
-      margin-bottom: 12px;
-      line-height: 1.15;
     }
     .dare-item-desc {
       color: rgba(247, 245, 242, 0.65);
@@ -950,15 +906,6 @@
       color: var(--orange-light);
       font-style: italic;
       font-weight: 700;
-    }
-    .dare-precta {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--orange-light);
-      margin: 0 auto 24px;
     }
     /* ---------- Free badge ---------- */
     .free-badge {
@@ -996,7 +943,7 @@
       margin: 0;
       letter-spacing: 0.01em;
     }
-    /* ---------- Dare form (Beehiiv embed override) ---------- */
+    /* ---------- Opt-in form (Beehiiv embed override) ---------- */
     .dare-form-wrapper {
       max-width: 560px;
       margin: 0 auto;
@@ -1080,14 +1027,6 @@
       }
     }
     @media (max-width: 860px) {
-      .buy-grid {
-        grid-template-columns: 1fr;
-        max-width: 420px;
-        gap: 14px;
-      }
-      .tier.featured {
-        order: -1;
-      }
       .tier-badge {
         letter-spacing: 0.14em;
       }
@@ -1118,10 +1057,10 @@
     <h1>Stop getting beat by <em>people dumber than you.</em></h1>
     <p class="hero-sub">For smart people tired of getting bullied by their own brain.</p>
     <div class="hero-cta">
-      <a href="#free-chapter" class="btn-primary" onclick="uytScrollToDare(event)">Get Chapter 1 free &rarr;</a>
-      <a href="#buy" class="btn-secondary" onclick="uytScrollToBuy(event)">Get the book &mdash; 3 formats</a>
+      <a href="#buy" class="btn-primary" onclick="uytScrollToBuy(event)">Get the book &mdash; $39</a>
+      <a href="#free-chapter" class="btn-secondary" onclick="uytScrollToDare(event)">Read Chapter 1 free</a>
     </div>
-    <p class="hero-audio">Now in audio &mdash; <strong>read by the author</strong></p>
+    <p class="hero-audio">Now in audio &mdash; <strong>read by the author. Included.</strong></p>
   </section>
   <div class="marquee-wrap">
     <div class="marquee-track">
@@ -1135,36 +1074,6 @@
       <span>&ldquo;I read it twice in one week&rdquo;</span><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
     </div>
   </div>
-  <!-- ============ FREE CHAPTER / 20-MIN TEST (moved to position 2) ============ -->
-  <section style="background:#0c0c0c;color:#f7f5f2;padding:96px 24px;text-align:center;" id="free-chapter">
-    <span class="free-badge">Before you decide</span>
-    <span class="label" style="color:#f08040;display:block;">The 20-minute test</span>
-    <h2 style="color:#f7f5f2;max-width:780px;margin:0 auto 32px;">You've read all the books. You optimize everything.<br><em style="color:#f08040;">And you're still watching your life from the sidelines.</em></h2>
-    <p class="lead" style="color:rgba(247,245,242,0.78);max-width:540px;margin:0 auto 56px;">Twenty minutes from now, you'll know why.</p>
-    <div class="free-confirm">
-      <p class="free-confirm-line">↓ &nbsp;Enter your email below to get both, free</p>
-      <p class="free-confirm-sub">No credit card. Lands in your inbox in under a minute.</p>
-    </div>
-    <div class="dare-form-wrapper">
-      <!-- Beehiiv free-chapter form embed -->
-      <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js"
-        data-beehiiv-form="a14e9757-ea9f-4710-8e7b-2e34b9ee5076"></script>
-      <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
-    </div>
-    <div class="dare-items" style="margin-top: 64px;">
-      <div class="dare-item">
-        <span class="dare-item-num">📖&nbsp;&nbsp;CHAPTER ONE</span>
-        <p class="dare-item-desc"><strong>The Bank of Life.</strong> The real cost of every safe choice you've ever made. Most people finish it and go quiet.</p>
-      </div>
-      <div class="dare-item">
-        <span class="dare-item-num">🎥&nbsp;&nbsp;3-MIN LESSON</span>
-        <p class="dare-item-desc"><strong>The Cortical Map.</strong> Why your intelligence is the exact thing keeping you stuck. The neuroscience every other tool ignores.</p>
-      </div>
-    </div>
-    <div class="dare-promise">
-      <p class="dare-promise-line">Read the chapter. Watch the lesson. By minute twenty, you'll know whether you're <em>actually</em> comfortable. Or just afraid.</p>
-    </div>
-  </section>
   <!-- ============ MIRROR ============ -->
   <div class="bg-white">
     <div class="wrap">
@@ -1203,17 +1112,17 @@
       <p class="lead">You're disciplined enough to have built whatever you've built. The parts of your brain that helped you build it are the same parts blocking what comes next. They worked too well.</p>
       <div class="archetypes">
         <div class="arch">
-          <span class="arch-label">01 / Overthinker</span>
+          <span class="arch-label">The Overthinker</span>
           <div class="arch-title">Thinking through it feels safer than doing it.</div>
           <p class="arch-body">A survival program that learned somewhere along the way that analysis was protection. It was. Once.</p>
         </div>
         <div class="arch">
-          <span class="arch-label">02 / Self-Saboteur</span>
+          <span class="arch-label">The Self-Saboteur</span>
           <div class="arch-title">Loyalty to a version of you that wasn't asked.</div>
           <p class="arch-body">Built before you had the vocabulary to argue with it. Winning means leaving it behind. The brain treats that like a death.</p>
         </div>
         <div class="arch">
-          <span class="arch-label">03 / Empty Achiever</span>
+          <span class="arch-label">The Empty Achiever</span>
           <div class="arch-title">You won at someone else's game.</div>
           <p class="arch-body">A game they picked for you when you were nine years old. The medals are real. They just belong to the wrong person.</p>
         </div>
@@ -1244,10 +1153,6 @@
           from $5M/year to understand why.</div>
         <div class="compare-cell theirs">Written by someone who assembled research into a framework. Thoroughly cited.
           Completely safe.</div>
-        <div class="compare-cell ours">Uncomfortable. Blunt. The kind of book that makes you set it down for a day
-          because it hit something real.</div>
-        <div class="compare-cell theirs">Reassuring. Makes you feel good while reading it. Changes nothing because
-          nothing was challenged.</div>
         <div class="compare-cell ours">Treats you like an adult who can handle the truth about how their mind actually
           works.</div>
         <div class="compare-cell theirs">Treats you like a child who needs encouragement. Has a chapter on
@@ -1260,6 +1165,11 @@
     <div class="quotes-break-inner">
       <div class="qb-item">
         <div class="qb-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="qb-text">"Most books just explain the problem. I already know the problem. This one is different."</p>
+        <p class="qb-author">Erin Keenan</p>
+      </div>
+      <div class="qb-item">
+        <div class="qb-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
         <p class="qb-text">"It felt eerie, like he was inside my head."</p>
         <p class="qb-author">Toya Jules</p>
       </div>
@@ -1267,11 +1177,6 @@
         <div class="qb-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
         <p class="qb-text">"Like being kicked in the teeth and reminded words don't change things. Action does."</p>
         <p class="qb-author">David Henkel</p>
-      </div>
-      <div class="qb-item">
-        <div class="qb-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p class="qb-text">"Brutal clarity. Take responsibility or stay stuck forever."</p>
-        <p class="qb-author">Belle Bijou</p>
       </div>
     </div>
     <p class="qb-rating"><strong>4.6 on Amazon</strong> &nbsp;&middot;&nbsp; <strong>4.58 on Goodreads</strong> &nbsp;&middot;&nbsp; 30,000+ readers</p>
@@ -1308,15 +1213,6 @@
         <p class="also-buy-titles">Atomic Habits &nbsp;&middot;&nbsp; The 7 Habits of Highly Effective People
           &nbsp;&middot;&nbsp; Becoming Supernatural</p>
       </div>
-    </div>
-  </div>
-  <!-- ============ EARLY BUY NUDGE (after Atomic Habits positioning) ============ -->
-  <div class="bg-white" style="padding:64px 24px;text-align:center;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);">
-    <div class="wrap" style="max-width:680px;">
-      <p style="font-family:'Playfair Display',serif;font-size:clamp(22px,2.8vw,28px);line-height:1.3;color:#0c0c0c;margin-bottom:28px;font-weight:400;font-style:italic;">
-        Or you can just <em style="color:#f08040;">get the book.</em>
-      </p>
-      <a href="#buy" class="btn-primary" onclick="uytScrollToBuy(event)">Get the book &mdash; 3 formats</a>
     </div>
   </div>
   <!-- ============ WHAT'S INSIDE ============ -->
@@ -1362,8 +1258,8 @@
           refreshing honesty.</div>
         <div class="pull-item">Challenged toxic positivity and pointless routines. Refreshing, honest, and actionable.
         </div>
-        <div class="pull-item">Didn't give me more rules to follow. Helped me let go of the pressure to be perfect.
-        </div>
+        <div class="pull-item">My ADHD makes it impossible to focus on things. This book held my attention and gave me
+          ways to refocus.</div>
         <div class="pull-item">A game-changer. Each chapter is packed with practical exercises and relatable examples.
         </div>
       </div>
@@ -1374,16 +1270,28 @@
       <div class="review-grid">
         <div class="review-card">
           <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="review-text">&ldquo;There's so many times I felt like he was directly talking to me. It felt kind of
-            eerie, like he was inside my head. I had to put the book down, rolled my eyes and put more effort into the
-            very thing I opened the book to avoid doing.&rdquo;</p>
-          <p class="review-author">Toya Jules. Verified Purchase</p>
+          <p class="review-text">&ldquo;I especially appreciated tools like the 20-Hour Learning Method and the Spiral
+            Breaker Framework. These aren't vague ideas. They're practical techniques I could apply right
+            away.&rdquo;</p>
+          <p class="review-author">Samuel Estrada. Verified Purchase</p>
         </div>
         <div class="review-card">
           <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="review-text">&ldquo;It was like it was written for me. Like being kicked in the teeth and reminded
-            words don't change things. Action does.&rdquo;</p>
-          <p class="review-author">David Henkel. Verified Purchase</p>
+          <p class="review-text">&ldquo;Burn all of the other productivity books and just read this one. I've read
+            Benoit on the web for years. This guy is the real deal.&rdquo;</p>
+          <p class="review-author">Eric M. Verified Purchase</p>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">&ldquo;I've read countless books on overthinking. This one was written from a different
+            perspective. The Overthinking Bible, I call it.&rdquo;</p>
+          <p class="review-author">Angela Mayhew. Verified Purchase</p>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">&ldquo;I bought four copies. Devoured mine and gifted the others to my daughters. Short
+            digestible nuggets with clear action outlines.&rdquo;</p>
+          <p class="review-author">Victoria G. Tullman. Verified Purchase</p>
         </div>
         <div class="review-card">
           <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
@@ -1397,11 +1305,6 @@
             it feels good.&rdquo;</p>
           <p class="review-author">BT, France. Verified Purchase</p>
         </div>
-        <div class="review-card">
-          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="review-text">&ldquo;Uncommon clarity.&rdquo;</p>
-          <p class="review-author">F&eacute;lix. Verified Purchase</p>
-        </div>
       </div>
       <p style="text-align:center;color:#707070;font-size:13px;margin-top:32px;letter-spacing:0.06em;">VERIFIED AMAZON
         &amp; GOODREADS REVIEWS</p>
@@ -1413,7 +1316,7 @@
       <p style="font-family:'Playfair Display',serif;font-size:clamp(26px,3.2vw,36px);line-height:1.25;color:#f7f5f2;margin-bottom:36px;font-weight:400;">
         You can keep reading.<br>Or you can <em style="color:#f08040;font-style:italic;">get the book.</em>
       </p>
-      <a href="#buy" class="btn-primary" onclick="uytScrollToBuy(event)">Get the book &mdash; 3 formats</a>
+      <a href="#buy" class="btn-primary" onclick="uytScrollToBuy(event)">Get the book</a>
     </div>
   </div>
   <!-- ============ AUTHOR ============ -->
@@ -1443,54 +1346,62 @@
       </div>
     </div>
   </div>
-  <!-- ============ BUY BOX (THREE TIERS) ============ -->
+  <!-- ============ BUY BOX (SINGLE BUNDLE) ============ -->
   <div class="buy-box" id="buy">
     <p class="buy-trust">Trusted by therapists, coaches, founders &amp; executives</p>
     <h2>Unf*ck Your <em>Thinking</em></h2>
     <p class="lead">The neuroscience-grounded manual for smart people who keep getting in their own way.</p>
-    <p class="buy-sub">Read it. Hear it. Or both.</p>
+    <p class="buy-sub">Both formats. One price.</p>
     <div class="buy-grid">
-      <!-- DIGITAL -->
-      <div class="tier">
-        <div class="tier-format">Read it</div>
-        <div class="tier-price">$39</div>
-        <div class="tier-anchor">PDF</div>
-        <p class="tier-desc">The full book as a PDF. Yours in three minutes. Read and annotate it on any device.</p>
-        <!-- Beehiiv DIGITAL product page -->
-        <a href="https://www.benoitmalige.com/products/unfck-your-thinking-pdf" class="tier-cta" target="_blank"
-          rel="noopener">Get the PDF</a>
-      </div>
-      <!-- BUNDLE (featured) -->
       <div class="tier featured">
-        <div class="tier-badge">Most people get this</div>
+        <div class="tier-badge">Both formats</div>
         <div class="tier-format">Read it &amp; hear it</div>
-        <div class="tier-price">$49</div>
-        <div class="tier-anchor"><s>$68</s> separately</div>
-        <p class="tier-desc">Both formats. The PDF to read and mark up, the audiobook to take with you. Ten dollars over
-          the PDF alone.</p>
+        <div class="tier-price">$39</div>
+        <div class="tier-anchor">PDF + audiobook</div>
+        <p class="tier-desc">The full book as a PDF to read and mark up, plus the complete audiobook read by the author.
+          Yours in three minutes.</p>
         <!-- Beehiiv BUNDLE product page -->
         <a href="https://www.benoitmalige.com/products/unfck-your-thinking-bundle" class="tier-cta" target="_blank"
-          rel="noopener">Get both &rarr;</a>
-      </div>
-      <!-- AUDIO -->
-      <div class="tier">
-        <div class="tier-format">Hear it</div>
-        <div class="tier-price">$29</div>
-        <div class="tier-anchor">Audiobook</div>
-        <p class="tier-desc">The full audiobook, read by the author. The blunt version, in the voice it was written in.
-        </p>
-        <!-- Beehiiv AUDIO product page -->
-        <a href="https://www.benoitmalige.com/products/unfck-your-thinking-audiobook" class="tier-cta" target="_blank"
-          rel="noopener">Get the audio</a>
+          rel="noopener">Get the book &rarr;</a>
       </div>
     </div>
-    <p class="buy-detail">133 pages. Built to be finished, not shelved.</p>
-    <p class="guarantee">If the first three chapters don't change the way you see yourself, your purchase refunds
-      itself. No forms, no questions.</p>
+    <p class="buy-detail">133 pages, plus the full audiobook read by the author. Built to be finished, not shelved.</p>
+    <p class="guarantee">If the first three chapters don't change the way you see yourself, email me and I refund it. No
+      forms, no questions.</p>
     <p class="buy-fallback">
-      Not ready? <a href="#free-chapter" onclick="uytScrollToDare(event)">Take <em>the 20-minute test</em> instead. Free.</a>
+      Not ready? <a href="#free-chapter" onclick="uytScrollToDare(event)">Read <em>Chapter 1</em> first. Free.</a>
     </p>
   </div>
+  <!-- ============ FREE CHAPTER / 20-MIN TEST ============ -->
+  <section style="background:#0c0c0c;color:#f7f5f2;padding:96px 24px;text-align:center;border-top:1px solid rgba(247,245,242,0.08);" id="free-chapter">
+    <span class="free-badge">Not ready yet</span>
+    <span class="label" style="color:#f08040;display:block;">The 20-minute test</span>
+    <h2 style="color:#f7f5f2;max-width:780px;margin:0 auto 32px;">You've read all the books. You optimize everything.<br><em style="color:#f08040;">And you're still watching your life from the sidelines.</em></h2>
+    <p class="lead" style="color:rgba(247,245,242,0.78);max-width:540px;margin:0 auto 56px;">Twenty minutes from now, you'll know why.</p>
+    <div class="free-confirm">
+      <p class="free-confirm-line">↓ &nbsp;Enter your email below to get both, free</p>
+      <p class="free-confirm-sub">No credit card. Lands in your inbox in under a minute.</p>
+    </div>
+    <div class="dare-form-wrapper">
+      <!-- Beehiiv free-chapter form embed -->
+      <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js"
+        data-beehiiv-form="a14e9757-ea9f-4710-8e7b-2e34b9ee5076"></script>
+      <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
+    </div>
+    <div class="dare-items" style="margin-top: 64px;">
+      <div class="dare-item">
+        <span class="dare-item-num">📖&nbsp;&nbsp;CHAPTER ONE</span>
+        <p class="dare-item-desc"><strong>The Bank of Life.</strong> The real cost of every safe choice you've ever made. Most people finish it and go quiet.</p>
+      </div>
+      <div class="dare-item">
+        <span class="dare-item-num">🎥&nbsp;&nbsp;3-MIN LESSON</span>
+        <p class="dare-item-desc"><strong>The Cortical Map.</strong> Why your intelligence is the exact thing keeping you stuck. The neuroscience every other tool ignores.</p>
+      </div>
+    </div>
+    <div class="dare-promise">
+      <p class="dare-promise-line">Read the chapter. Watch the lesson. By minute twenty, you'll know whether you're <em>actually</em> comfortable. Or just afraid.</p>
+    </div>
+  </section>
   <!-- ============ FAQ ============ -->
   <div class="bg-gray">
     <div class="wrap">
@@ -1513,10 +1424,9 @@
           those behaviors were meant for. That's why readers tend to own both.</p>
       </details>
       <details class="faq-item">
-        <summary class="faq-q">What's the difference between the PDF and the audiobook?</summary>
-        <p class="faq-a">Same book, two ways in. The PDF is for reading and marking up at your desk. The audiobook is
-          the whole thing read by Benoit, for the commute, the gym, the walk. The bundle is both, and it's the one most
-          people pick.</p>
+        <summary class="faq-q">What do I get?</summary>
+        <p class="faq-a">Both formats, one price. The PDF for reading and marking up at your desk. The full audiobook
+          read by Benoit for the commute, the gym, the walk. There's nothing to choose between.</p>
       </details>
       <details class="faq-item">
         <summary class="faq-q">Why digital and not a physical book?</summary>
@@ -1534,7 +1444,7 @@
   <section class="final">
     <h2>You already know what you'll do tomorrow.<br><em>Do something different today.</em></h2>
     <p>You've been managing your mind. This book teaches you to understand it.</p>
-    <a href="#buy" class="btn-primary" onclick="uytScrollToBuy(event)">Get Unf*ck Your Thinking &rarr;</a>
+    <a href="#buy" class="btn-primary" onclick="uytScrollToBuy(event)">Get Unf*ck Your Thinking</a>
   </section>
   <script>
     function uytScrollToBuy(e) {
