@@ -146,6 +146,27 @@
       color: var(--orange-light);
       font-weight: 500;
     }
+    /* ---------- Hero free chapter ---------- */
+    .hero-free { max-width: 520px; margin: 0 auto; }
+    .hero-free-line { font-size: 16px; color: rgba(247,245,242,0.85); margin: 0 0 14px; line-height: 1.5; }
+    .hero-form { display: flex; gap: 10px; }
+    .hero-form input[type="email"] { flex: 1; min-width: 0; padding: 16px 18px; font-size: 16px; font-family: inherit;
+      background: #fff; color: #1c1c1c; border: 0; border-radius: 0; }
+    .hero-form button { background: var(--orange); color: #fff; border: 0; padding: 16px 24px; font-size: 13px; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; font-family: inherit; white-space: nowrap; }
+    .hero-form button:hover { background: var(--orange-dark); }
+    .hero-form button:disabled { opacity: .6; cursor: default; }
+    .hero-msg { min-height: 1.4em; margin: 12px 0 0; font-size: 15px; color: var(--orange-light); }
+    .hero-buy { margin-top: 18px; font-size: 15px; color: rgba(247,245,242,0.6); }
+    .hero-buy a { color: #f7f5f2; text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 540px) {
+      .hero { padding: 44px 20px 56px; }
+      .hero-eyebrow { margin-bottom: 18px; }
+      .hero h1 { margin-bottom: 16px; }
+      .hero-sub { margin-bottom: 26px; }
+      .hero-form { flex-direction: column; }
+      .hero-form button { padding: 17px; }
+    }
     /* ---------- Marquee ---------- */
     .marquee-wrap {
       background: var(--orange);
@@ -1062,10 +1083,16 @@
     <p class="hero-eyebrow">Benoit Malige. Author. Creator of The Second Life</p>
     <h1>Stop getting beat by <em>people dumber than you.</em></h1>
     <p class="hero-sub">For smart people tired of getting bullied by their own brain.</p>
-    <div class="hero-cta">
-      <a href="#buy" class="btn-primary" onclick="uytScrollToBuy(event)">Get the book &mdash; $39</a>
-      <a href="#free-chapter" class="btn-secondary" onclick="uytScrollToDare(event)">Read Chapter 1 free</a>
+    <div class="hero-free">
+      <p class="hero-free-line">Read Chapter 1 free. Enter your email and it&rsquo;s in your inbox in a minute.</p>
+      <form class="eden-signup hero-form" data-where="hero" novalidate>
+        <input type="email" name="email" placeholder="Your email" autocomplete="email" required aria-label="Email address">
+        <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <button type="submit">Send me Chapter 1</button>
+      </form>
+      <p class="eden-signup-msg hero-msg" role="status"></p>
     </div>
+    <p class="hero-buy">Or <a href="https://thesecondlife.eden.so/unf-ck-your-thinking?checkout=direct" class="buy-direct" data-where="hero" target="_blank" rel="noopener">get the full book now &mdash; $39 &rarr;</a></p>
     <p class="hero-audio">Now in audio &mdash; <strong>read by the author. Included.</strong></p>
   </section>
   <div class="marquee-wrap">
@@ -1322,7 +1349,7 @@
       <p style="font-family:'Playfair Display',serif;font-size:clamp(26px,3.2vw,36px);line-height:1.25;color:#f7f5f2;margin-bottom:36px;font-weight:400;">
         You can keep reading.<br>Or you can <em style="color:#f08040;font-style:italic;">get the book.</em>
       </p>
-      <a href="#buy" class="btn-primary" onclick="uytScrollToBuy(event)">Get the book</a>
+      <a href="https://thesecondlife.eden.so/unf-ck-your-thinking?checkout=direct" class="btn-primary buy-direct" data-where="mid" target="_blank" rel="noopener">Get the book &mdash; $39</a>
     </div>
   </div>
   <!-- ============ AUTHOR ============ -->
@@ -1367,7 +1394,7 @@
         <p class="tier-desc">The full book as a PDF to read and mark up, plus the complete audiobook read by the author.
           Yours in three minutes.</p>
         <!-- Beehiiv BUNDLE product page -->
-        <a href="https://thesecondlife.eden.so/unf-ck-your-thinking?checkout=direct" class="tier-cta" target="_blank"
+        <a href="https://thesecondlife.eden.so/unf-ck-your-thinking?checkout=direct" class="tier-cta buy-direct" data-where="buybox" target="_blank"
           rel="noopener">Get the book &rarr;</a>
       </div>
     </div>
@@ -1390,27 +1417,12 @@
     </div>
     <div class="dare-form-wrapper">
       <!-- Free chapter signup → Eden (tag "free chapter new" starts the Free Chapter sequence) -->
-      <form class="eden-signup" novalidate>
+      <form class="eden-signup" data-where="lower" novalidate>
         <input type="email" name="email" placeholder="Your email" autocomplete="email" required aria-label="Email address">
         <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <button type="submit">Send me Chapter 1</button>
         <p class="eden-signup-msg" role="status" style="margin:12px 0 0;font-size:15px;min-height:1em"></p>
       </form>
-      <script>
-      (function(){
-        var f=document.currentScript.previousElementSibling;
-        f.addEventListener('submit',function(e){
-          e.preventDefault();
-          var msg=f.querySelector('.eden-signup-msg'),btn=f.querySelector('button'),email=f.email.value.trim();
-          if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)){msg.textContent='Please enter a valid email.';return;}
-          btn.disabled=true;msg.textContent='Sending…';
-          fetch('https://me.benoitmalige.com/api/signup',{method:'POST',headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({email:email,source:'free-chapter',company:f.company.value})})
-          .then(function(r){if(!r.ok)throw 0;msg.textContent='Done. Check your inbox: Chapter 1 is on its way.';f.email.value='';})
-          .catch(function(){msg.textContent='Something went wrong. Please try again.';btn.disabled=false;});
-        });
-      })();
-      </script>
     </div>
     <div class="dare-items" style="margin-top: 64px;">
       <div class="dare-item">
@@ -1468,7 +1480,7 @@
   <section class="final">
     <h2>You already know what you'll do tomorrow.<br><em>Do something different today.</em></h2>
     <p>You've been managing your mind. This book teaches you to understand it.</p>
-    <a href="#buy" class="btn-primary" onclick="uytScrollToBuy(event)">Get Unf*ck Your Thinking</a>
+    <a href="https://thesecondlife.eden.so/unf-ck-your-thinking?checkout=direct" class="btn-primary buy-direct" data-where="final" target="_blank" rel="noopener">Get Unf*ck Your Thinking &mdash; $39</a>
   </section>
   <script>
     function uytScrollToBuy(e) {
@@ -1485,6 +1497,32 @@
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
+  </script>
+  <script>
+  (function(){
+    function ev(n){try{window.clarity&&clarity('event',n);}catch(e){}try{window.gtag&&gtag('event',n);}catch(e){}}
+    function origin(){var q=new URLSearchParams(location.search),u=q.get('utm_source');
+      if(u)return u+(q.get('utm_campaign')?'-'+q.get('utm_campaign'):'');
+      try{return document.referrer?new URL(document.referrer).hostname:'direct';}catch(e){return 'direct';}}
+    document.querySelectorAll('form.eden-signup').forEach(function(f){
+      var where=f.getAttribute('data-where')||'lower';
+      var msg=f.querySelector('.eden-signup-msg')||f.parentNode.querySelector('.eden-signup-msg');
+      f.addEventListener('submit',function(e){
+        e.preventDefault();
+        var btn=f.querySelector('button'),email=f.email.value.trim();
+        if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)){msg.textContent='Please enter a valid email.';return;}
+        btn.disabled=true;msg.textContent='Sending\u2026';
+        fetch('https://me.benoitmalige.com/api/signup',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({email:email,source:'free-chapter',company:f.company.value,origin:'ufyt-'+where+':'+origin()})})
+        .then(function(r){if(!r.ok)throw 0;msg.textContent='Done. Check your inbox: Chapter 1 is on its way.';f.email.value='';
+          ev('chapter1_signup');ev('chapter1_signup_'+where);})
+        .catch(function(){msg.textContent='Something went wrong. Please try again.';btn.disabled=false;});
+      });
+    });
+    document.querySelectorAll('a.buy-direct').forEach(function(a){
+      a.addEventListener('click',function(){ev('buy_click');ev('buy_click_'+(a.getAttribute('data-where')||''));});
+    });
+  })();
   </script>
 </body>
 </html>
