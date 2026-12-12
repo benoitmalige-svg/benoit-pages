@@ -1519,7 +1519,9 @@
         .catch(function(){msg.textContent='Something went wrong. Please try again.';btn.disabled=false;});
       });
     });
+    var inQ=new URLSearchParams(location.search);
     document.querySelectorAll('a.buy-direct').forEach(function(a){
+      try{var u=new URL(a.href);['utm_source','utm_medium','utm_campaign'].forEach(function(k){if(inQ.get(k)&&!u.searchParams.get(k))u.searchParams.set(k,inQ.get(k));});a.href=u.toString();}catch(e){}
       a.addEventListener('click',function(){ev('buy_click');ev('buy_click_'+(a.getAttribute('data-where')||''));});
     });
   })();
